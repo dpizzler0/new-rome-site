@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hans">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -494,15 +494,15 @@
     }
   </style>
 </head>
-<body class="mode-zh" id="page">
+<body class="mode-en" id="page">
 
   <header>
     <div class="wrap header-inner">
       <a href="#top" class="brand">
         <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
           <rect width="40" height="40" rx="10" fill="#1F3A3D" />
-          <path d="M11 29V18.5C11 13.25 15.03 9 20 9C24.97 9 29 13.25 29 18.5V29" stroke="#D89A82" stroke-width="1.8" />
-          <text x="20" y="25" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="12.5" font-weight="600">NR</text>
+          <path d="M9.5 30V18C9.5 12.2 14.2 7.5 20 7.5C25.8 7.5 30.5 12.2 30.5 18V30" stroke="#D89A82" stroke-width="1.8" />
+          <text x="20" y="24.5" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="10.5" font-weight="600" letter-spacing="0.4">NR</text>
         </svg>
         <div>
           <div class="brand-title serif">
@@ -517,7 +517,7 @@
       </a>
 
       <div class="header-actions">
-        <button class="lang-btn" id="langBtn" onclick="cycleLang()">EN / 双语</button>
+        <button class="lang-btn" id="langBtn" onclick="cycleLang()">中文</button>
         <a href="tel:+16265709647" class="btn btn-primary header-call">(626) 570-9647</a>
       </div>
     </div>
@@ -836,8 +836,8 @@
   </nav>
 
   <script>
-    const modes = ["zh", "en", "bi"];
-    const labels = { zh: "EN", en: "双语", bi: "中文" };
+    const modes = ["en", "zh", "bi"];
+    const labels = { en: "中文", zh: "双语", bi: "EN" };
     let idx = 0;
 
     function cycleLang() {
@@ -845,6 +845,7 @@
       const mode = modes[idx];
       const page = document.getElementById("page");
       page.className = "mode-" + mode;
+      document.documentElement.lang = mode === "zh" ? "zh-Hans" : "en";
       document.getElementById("langBtn").textContent = labels[mode];
     }
 
