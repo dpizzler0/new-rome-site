@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- Keep draft test site out of search engines until approved & launched -->
   <meta name="robots" content="noindex, nofollow" />
-  <title>New Rome Immigrant Services · 新罗马移民服务 (Preview)</title>
+  <title>New Rome Immigrant Services · 新罗马移民服务</title>
   <style>
     :root {
       --bg: #F7F4EE;
@@ -18,6 +18,8 @@
       --muted: #58645F;
       --border: #DFDAD0;
       --badge-bg: #E7EFED;
+      --notice-bg: #F4EDE6;
+      --notice-border: #D9C4B4;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -127,8 +129,8 @@
 
     /* Hero */
     .hero {
-      padding-top: 44px;
-      padding-bottom: 48px;
+      padding-top: 40px;
+      padding-bottom: 44px;
       border-bottom: 1px solid var(--border);
     }
     .hero-grid {
@@ -136,6 +138,25 @@
       grid-template-columns: 1fr;
       gap: 28px;
       align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--badge-bg);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      flex-shrink: 0;
     }
     .hero h1 {
       margin: 0 0 14px;
@@ -148,7 +169,7 @@
       margin: 0 0 22px;
       color: var(--muted);
       font-size: 16px;
-      max-width: 460px;
+      max-width: 480px;
     }
     .cta-row {
       display: flex;
@@ -160,14 +181,52 @@
       font-size: 12.5px;
       color: var(--muted);
     }
+
+    /* Calm Jade Summary Card */
     .hero-card {
       border-radius: 16px;
       overflow: hidden;
       background: var(--primary);
-      border: 1px solid var(--border);
-      box-shadow: 0 6px 24px rgba(31, 58, 61, 0.08);
+      color: #fff;
+      padding: 26px 24px;
+      box-shadow: 0 8px 28px rgba(31, 58, 61, 0.12);
     }
-    .hero-card svg { display: block; width: 100%; height: auto; }
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      margin-bottom: 16px;
+    }
+    .monogram {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid #D89A82;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      flex-shrink: 0;
+    }
+    .card-heading { font-size: 17px; font-weight: 700; line-height: 1.25; }
+    .card-sub { font-size: 12px; color: rgba(255, 255, 255, 0.72); }
+    .card-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 7px 0;
+      font-size: 13.5px;
+    }
+    .card-label { color: rgba(255, 255, 255, 0.68); flex-shrink: 0; }
+    .card-value { font-weight: 600; text-align: right; color: #fff; }
+    .card-value a { color: #fff; text-decoration: none; }
+    .card-value a:hover { text-decoration: underline; }
 
     /* Services */
     .services {
@@ -177,10 +236,15 @@
       padding-bottom: 48px;
     }
     .section-title {
-      margin: 0 0 20px;
+      margin: 0 0 6px;
       color: var(--primary);
       font-size: 26px;
       line-height: 1.25;
+    }
+    .section-sub {
+      margin: 0 0 22px;
+      font-size: 14px;
+      color: var(--muted);
     }
     .services-grid {
       display: grid;
@@ -192,18 +256,91 @@
     }
     .service-title {
       font-weight: 700;
-      font-size: 16px;
+      font-size: 16.5px;
       color: var(--primary);
-      margin: 0 0 4px;
+      margin: 0 0 8px;
     }
-    .service-desc {
-      margin: 0;
-      font-size: 14px;
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .chip {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    /* Credentials / Background */
+    .background {
+      padding-top: 44px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .bg-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .timeline-row {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .stat {
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      flex: 1;
+      min-width: 140px;
+    }
+    .stat-num {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+    .stat-label {
+      font-size: 12.5px;
       color: var(--muted);
+      margin-top: 2px;
+    }
+    .edu-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .edu-list li {
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+      font-size: 14.5px;
+    }
+    .edu-list li:first-child { border-top: none; padding-top: 0; }
+    .edu-school { font-weight: 700; color: var(--primary); }
+    .edu-deg { color: var(--muted); font-size: 13.5px; margin-top: 1px; }
+
+    .disclosure-box {
+      margin-top: 24px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--notice-bg);
+      border: 1px solid var(--notice-border);
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text);
     }
 
     /* Contact */
     .contact {
+      background: var(--surface);
       padding-top: 48px;
       padding-bottom: 56px;
     }
@@ -214,6 +351,14 @@
       align-items: start;
     }
     .info-block { margin-bottom: 18px; }
+    .info-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
     .info-address { font-weight: 600; font-size: 15px; }
     .text-link {
       display: inline-block;
@@ -223,8 +368,24 @@
       color: var(--accent);
       text-decoration: none;
     }
+    .phone-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .phone-item {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .phone-tag {
+      font-size: 12px;
+      color: var(--muted);
+      min-width: 58px;
+    }
     .phone-link {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 700;
       color: var(--primary);
       text-decoration: none;
@@ -241,7 +402,7 @@
       padding: 6px 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--bg);
       color: var(--primary);
       font-size: 12.5px;
       font-weight: 600;
@@ -249,7 +410,7 @@
     }
 
     .form-card {
-      background: var(--surface);
+      background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 24px;
@@ -267,7 +428,7 @@
       padding: 11px 14px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--surface);
       color: var(--text);
       font-size: 15px;
       font-family: inherit;
@@ -298,7 +459,7 @@
       line-height: 1.6;
     }
     .footer-brand { font-weight: 700; color: #fff; font-size: 14px; margin-bottom: 6px; }
-    .footer-disclosure { color: rgba(255, 255, 255, 0.76); margin: 0; }
+    .footer-disclosure { color: rgba(255, 255, 255, 0.78); margin: 0; }
 
     /* Mobile sticky bar */
     .sticky-bar {
@@ -320,11 +481,13 @@
     @media (min-width: 720px) {
       .wrap { padding-left: 28px; padding-right: 28px; }
       .header-call { display: inline-flex; }
-      .hero { padding-top: 64px; padding-bottom: 64px; }
-      .hero-grid { grid-template-columns: 7fr 5fr; gap: 44px; }
-      .hero h1 { font-size: 42px; }
-      .services, .contact { padding-top: 64px; padding-bottom: 64px; }
+      .hero { padding-top: 56px; padding-bottom: 58px; }
+      .hero-grid { grid-template-columns: 7fr 5fr; gap: 40px; }
+      .hero h1 { font-size: 40px; }
+      .services, .contact { padding-top: 56px; padding-bottom: 58px; }
+      .background { padding-top: 52px; padding-bottom: 52px; }
       .services-grid { grid-template-columns: 1fr 1fr; column-gap: 44px; }
+      .bg-grid { grid-template-columns: 5fr 7fr; gap: 44px; align-items: start; }
       .contact-grid { grid-template-columns: 1fr 1fr; gap: 48px; }
       footer { padding-bottom: 32px; }
       .sticky-bar { display: none; }
@@ -347,8 +510,8 @@
             <span class="t-zh">新罗马移民服务</span>
           </div>
           <div class="brand-sub">
-            <span class="t-en">Alhambra, CA</span>
-            <span class="t-zh">New Rome · 加州阿罕布拉</span>
+            <span class="t-en">Est. Oct 1988 · Alhambra, CA</span>
+            <span class="t-zh">始于1988年 · 加州阿罕布拉</span>
           </div>
         </div>
       </a>
@@ -365,18 +528,23 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span class="t-en">Serving since 1987 · CA Bond #5657062</span>
+            <span class="t-zh">始于1987年移民服务经验 · 加州保证金编号 CA 5657062</span>
+          </div>
           <h1 class="serif">
             <span class="t-en">Simple, Clear Immigration Paperwork Help.</span>
             <span class="t-zh">清晰、稳妥的<br />移民文件协助服务</span>
           </h1>
           <p class="hero-lead">
-            <span class="t-en">Friendly Mandarin &amp; English form assistance right on Garfield Ave. in Alhambra.</span>
-            <span class="t-zh">位于阿罕布拉 Garfield 大道，以普通话与英文面对面协助整理移民申请表格与文件。</span>
+            <span class="t-en">Mandarin &amp; English immigration document preparation in Alhambra, backed by nearly four decades of hands-on experience.</span>
+            <span class="t-zh">扎根阿罕布拉近四十年，以普通话与英文面对面协助各类移民表格准备与文件整理。</span>
           </p>
           <div class="cta-row">
             <a href="tel:+16265709647" class="btn btn-primary">
-              <span class="t-en">Call (626) 570-9647</span>
-              <span class="t-zh">致电 (626) 570-9647</span>
+              <span class="t-en">Call Office (626) 570-9647</span>
+              <span class="t-zh">致电办公室 (626) 570-9647</span>
             </a>
             <a href="#contact" class="btn btn-accent">
               <span class="t-en">Request Callback</span>
@@ -385,20 +553,38 @@
           </div>
           <div class="hero-meta">
             <span class="t-en">Mon–Fri, 9:00 AM – 5:00 PM* · Mandarin &amp; English · <strong>Not an Attorney</strong></span>
-            <span class="t-zh">周一至周五 9:00 AM – 5:00 PM* · 中文普通话 / 英文 · <strong>非律师事务所</strong></span>
+            <span class="t-zh">周一至周五 9:00 AM – 5:00 PM* · 中文普通话 / 英文 · <strong>非执业律师</strong></span>
           </div>
         </div>
 
+        <!-- Quick Office & Credential Card -->
         <div class="hero-card">
-          <svg viewBox="0 0 360 240" aria-hidden="true">
-            <rect width="360" height="240" fill="#1F3A3D" />
-            <path d="M56 240 V112 C56 54 111 8 180 8 C249 8 304 54 304 112 V240" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
-            <path d="M98 240 V126 C98 84 134 50 180 50 C226 50 262 84 262 126 V240" fill="rgba(255,255,255,0.06)" />
-            <circle cx="180" cy="108" r="28" fill="#B86548" opacity="0.28" />
-            <text x="180" y="114" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="18" font-weight="600" letter-spacing="2">NR</text>
-            <text x="180" y="170" text-anchor="middle" fill="rgba(255,255,255,0.88)" font-size="13">505 N. Garfield Ave.</text>
-            <text x="180" y="190" text-anchor="middle" fill="rgba(255,255,255,0.65)" font-size="11.5">Alhambra, CA 91801</text>
-          </svg>
+          <div class="card-top">
+            <div class="monogram serif">NR</div>
+            <div>
+              <div class="card-heading serif">
+                <span class="t-en">New Rome Immigrant Services</span>
+                <span class="t-zh">新罗马移民服务</span>
+              </div>
+              <div class="card-sub">505 N. Garfield Ave., Alhambra, CA 91801</div>
+            </div>
+          </div>
+          <div class="card-row">
+            <span class="card-label"><span class="t-en">Founded</span><span class="t-zh">创立时间</span></span>
+            <span class="card-value"><span class="t-en">Oct 1988</span><span class="t-zh">1988年10月</span></span>
+          </div>
+          <div class="card-row">
+            <span class="card-label"><span class="t-en">Bond No.</span><span class="t-zh">加州保证金</span></span>
+            <span class="card-value">CA 5657062</span>
+          </div>
+          <div class="card-row">
+            <span class="card-label"><span class="t-en">Office</span><span class="t-zh">办公室电话</span></span>
+            <span class="card-value"><a href="tel:+16265709647">(626) 570-9647</a></span>
+          </div>
+          <div class="card-row">
+            <span class="card-label"><span class="t-en">Cell</span><span class="t-zh">手机专线</span></span>
+            <span class="card-value"><a href="tel:+16269408118">(626) 940-8118</a></span>
+          </div>
         </div>
       </div>
     </section>
@@ -407,50 +593,150 @@
     <section class="services" id="services">
       <div class="wrap">
         <h2 class="section-title serif">
-          <span class="t-en">How We Help</span>
-          <span class="t-zh">我们可以协助的事项</span>
+          <span class="t-en">Services</span>
+          <span class="t-zh">服务项目</span>
         </h2>
+        <p class="section-sub">
+          <span class="t-en">Non-legal document preparation and administrative filing assistance for:</span>
+          <span class="t-zh">协助以下类别的移民表格准备与申请文件整理：</span>
+        </p>
+
         <div class="services-grid">
           <div class="service-item">
             <h3 class="service-title">
-              <span class="t-en">Family Petitions &amp; Green Cards</span>
-              <span class="t-zh">亲属移民与绿卡申请</span>
+              <span class="t-en">Employment-Based &amp; Work Visas</span>
+              <span class="t-zh">职业移民与工作签证</span>
             </h3>
-            <p class="service-desc">
-              <span class="t-en">Form preparation for family petitions, renewals, and replacements.</span>
-              <span class="t-zh">协助准备家庭类申请、绿卡延期与补办表格。</span>
-            </p>
+            <div class="chip-row">
+              <span class="chip">EB-1</span>
+              <span class="chip">EB-2</span>
+              <span class="chip">EB-3</span>
+              <span class="chip"><span class="t-en">NIW (National Interest Waiver)</span><span class="t-zh">NIW 国家利益豁免</span></span>
+              <span class="chip">H-1B</span>
+              <span class="chip">L-1A &amp; L-1B</span>
+              <span class="chip">R-1 &amp; R-2</span>
+            </div>
           </div>
+
           <div class="service-item">
             <h3 class="service-title">
-              <span class="t-en">Citizenship &amp; Naturalization</span>
-              <span class="t-zh">入籍申请协助</span>
+              <span class="t-en">Family Petitions</span>
+              <span class="t-zh">亲属移民</span>
             </h3>
-            <p class="service-desc">
-              <span class="t-en">N-400 preparation and straightforward document checklists.</span>
-              <span class="t-zh">协助填写 N-400 入籍表与核对常见所需材料。</span>
-            </p>
+            <div class="chip-row">
+              <span class="chip"><span class="t-en">IR (Immediate Relative)*</span><span class="t-zh">IR 直系亲属*</span></span>
+              <span class="chip">F1</span>
+              <span class="chip">F2</span>
+              <span class="chip">F3</span>
+              <span class="chip">F4</span>
+            </div>
           </div>
+
           <div class="service-item">
             <h3 class="service-title">
-              <span class="t-en">Visas &amp; Filing Support</span>
-              <span class="t-zh">签证与行政文件整理</span>
+              <span class="t-en">Investment Visas</span>
+              <span class="t-zh">投资移民与签证</span>
             </h3>
-            <p class="service-desc">
-              <span class="t-en">Administrative preparation for routine renewals, travel permits, and extensions.</span>
-              <span class="t-zh">常规续签、回美证及延期申请资料整理。</span>
-            </p>
+            <div class="chip-row">
+              <span class="chip">I-526</span>
+              <span class="chip">I-829</span>
+              <span class="chip">E-2</span>
+            </div>
           </div>
+
           <div class="service-item">
             <h3 class="service-title">
-              <span class="t-en">Translation &amp; Document Review</span>
-              <span class="t-zh">中英文翻译与文件核对</span>
+              <span class="t-en">Naturalization, Extensions &amp; Status Changes</span>
+              <span class="t-zh">入籍、延期与身份转换</span>
             </h3>
-            <p class="service-desc">
-              <span class="t-en">Chinese–English translations and complete packet organization.</span>
-              <span class="t-zh">规范中英文证件翻译与申请包裹整理装订。</span>
-            </p>
+            <div class="chip-row">
+              <span class="chip"><span class="t-en">Naturalization (Citizenship)</span><span class="t-zh">入籍申请</span></span>
+              <span class="chip"><span class="t-en">B-2 Extension (EOS)</span><span class="t-zh">B-2 延期 (EOS)</span></span>
+              <span class="chip"><span class="t-en">COS: B-2 → F-1</span><span class="t-zh">身份转换：B-2 → F-1</span></span>
+              <span class="chip"><span class="t-en">COS: B-2 → L-1</span><span class="t-zh">身份转换：B-2 → L-1</span></span>
+              <span class="chip"><span class="t-en">COS: B-2 → E-2</span><span class="t-zh">身份转换：B-2 → E-2</span></span>
+            </div>
           </div>
+
+          <div class="service-item" style="grid-column: 1 / -1;">
+            <h3 class="service-title">
+              <span class="t-en">Lost Document Replacements</span>
+              <span class="t-zh">证件遗失补办</span>
+            </h3>
+            <div class="chip-row">
+              <span class="chip"><span class="t-en">Lost I-94</span><span class="t-zh">I-94 入境记录补办</span></span>
+              <span class="chip"><span class="t-en">Lost Green Card</span><span class="t-zh">绿卡遗失补办</span></span>
+              <span class="chip"><span class="t-en">Lost Citizenship Paper</span><span class="t-zh">公民纸/入籍证书补办</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Background & Education -->
+    <section class="background" id="about">
+      <div class="wrap">
+        <div class="bg-grid">
+          <div>
+            <h2 class="section-title serif">
+              <span class="t-en">Experience &amp; Background</span>
+              <span class="t-zh">资历与背景</span>
+            </h2>
+            <p class="section-sub" style="margin-bottom: 12px;">
+              <span class="t-en">California Immigration Consultant Bond: <strong>CA 5657062</strong></span>
+              <span class="t-zh">加州移民顾问保证金编号：<strong>CA 5657062</strong></span>
+            </p>
+            <div class="timeline-row">
+              <div class="stat">
+                <div class="stat-num serif"><span class="t-en">Aug 1, 1987</span><span class="t-zh">1987年8月</span></div>
+                <div class="stat-label"><span class="t-en">Started immigration services</span><span class="t-zh">开始从事移民服务</span></div>
+              </div>
+              <div class="stat">
+                <div class="stat-num serif"><span class="t-en">Oct 1988</span><span class="t-zh">1988年10月</span></div>
+                <div class="stat-label"><span class="t-en">New Rome founded</span><span class="t-zh">创立新罗马移民服务</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <ul class="edu-list">
+              <li>
+                <div class="edu-school">
+                  <span class="t-en">University of Pennsylvania Law School</span>
+                  <span class="t-zh">宾夕法尼亚大学法学院 (UPenn Law School)</span>
+                </div>
+                <div class="edu-deg">
+                  <span class="t-en">LL.M., 1983</span>
+                  <span class="t-zh">法学硕士 (LL.M.)，1983年</span>
+                </div>
+              </li>
+              <li>
+                <div class="edu-school">
+                  <span class="t-en">University of Southern California (USC) Law School</span>
+                  <span class="t-zh">南加州大学法学院 (USC Law School)</span>
+                </div>
+                <div class="edu-deg">
+                  <span class="t-en">Immigration Practice (one semester)</span>
+                  <span class="t-zh">移民实务课程（一学期）</span>
+                </div>
+              </li>
+              <li>
+                <div class="edu-school">
+                  <span class="t-en">National Chengchi University</span>
+                  <span class="t-zh">国立政治大学 (National Chengchi University)</span>
+                </div>
+                <div class="edu-deg">
+                  <span class="t-en">LL.B., 1974 · LL.M., 1979</span>
+                  <span class="t-zh">法学学士 (1974年) · 法学硕士 (1979年)</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="disclosure-box">
+          <span class="t-en"><strong>Important Notice:</strong> Academic background is provided for informational purposes only. <strong>New Rome Immigrant Services is not an attorney</strong> and is not licensed to practice law in California; it may not perform the legal services that an attorney performs or provide legal advice. California Immigration Consultant Bond No. <strong>CA 5657062</strong>.</span>
+          <span class="t-zh"><strong>重要声明：</strong> 以上学历信息仅供背景参考。<strong>新罗马移民服务并非执业律师</strong>，亦未在加州执业律师资格；不得提供仅限执业律师执行的法律服务或法律意见。加州移民顾问保证金编号：<strong>CA 5657062</strong>。</span>
         </div>
       </div>
     </section>
@@ -463,7 +749,8 @@
             <span class="t-en">Visit or Call</span>
             <span class="t-zh">联系与到访</span>
           </h2>
-          <div class="info-block">
+          <div class="info-block" style="margin-top: 16px;">
+            <div class="info-label"><span class="t-en">Address</span><span class="t-zh">办公地址</span></div>
             <div class="info-address">505 N. Garfield Ave., Alhambra, CA 91801</div>
             <a class="text-link" href="https://maps.google.com/?q=505+N+Garfield+Ave+Alhambra+CA+91801" target="_blank" rel="noreferrer">
               <span class="t-en">Open in Google Maps →</span>
@@ -471,7 +758,17 @@
             </a>
           </div>
           <div class="info-block">
-            <a class="phone-link" href="tel:+16265709647">(626) 570-9647</a>
+            <div class="info-label"><span class="t-en">Phone</span><span class="t-zh">联系电话</span></div>
+            <div class="phone-row">
+              <div class="phone-item">
+                <span class="phone-tag"><span class="t-en">Office</span><span class="t-zh">办公室</span></span>
+                <a class="phone-link" href="tel:+16265709647">(626) 570-9647</a>
+              </div>
+              <div class="phone-item">
+                <span class="phone-tag"><span class="t-en">Cell</span><span class="t-zh">手机</span></span>
+                <a class="phone-link" href="tel:+16269408118">(626) 940-8118</a>
+              </div>
+            </div>
           </div>
           <div class="hours-text">
             <span class="t-en">Mon–Fri: 9:00 AM – 5:00 PM* · Sat–Sun: Closed<br />Please call ahead before visiting.</span>
@@ -516,8 +813,8 @@
     <div class="wrap">
       <div class="footer-brand">New Rome Immigrant Services · 新罗马移民服务</div>
       <p class="footer-disclosure">
-        <span class="t-en">Disclosure: New Rome Immigrant Services is not an attorney and may not perform the legal services that an attorney performs. *Preview placeholder — confirm exact hours &amp; services before launch.</span>
-        <span class="t-zh">重要声明：新罗马移民服务并非律师，亦不得提供仅限执业律师执行的法律服务。*此为预览草稿，正式上线前请确认准确营业时间与服务清单。</span>
+        <span class="t-en">Bond No. CA 5657062 · Disclosure: New Rome Immigrant Services is not an attorney and may not perform the legal services that an attorney performs. *Preview draft — confirm exact weekday hours and IR category wording before launch.</span>
+        <span class="t-zh">加州保证金编号 CA 5657062 · 声明：新罗马移民服务并非律师，亦不得提供仅限执业律师执行的法律服务。*预览草稿 — 正式上线前请确认准确营业时间及 IR 类别名称。</span>
       </p>
     </div>
   </footer>
@@ -525,16 +822,16 @@
   <!-- Sticky Mobile Action Bar -->
   <nav class="sticky-bar" aria-label="Quick actions">
     <a href="tel:+16265709647" class="btn btn-primary">
-      <span class="t-en">Call</span>
-      <span class="t-zh">拨打电话</span>
+      <span class="t-en">Office</span>
+      <span class="t-zh">拨打座机</span>
     </a>
-    <a href="https://maps.google.com/?q=505+N+Garfield+Ave+Alhambra+CA+91801" target="_blank" rel="noreferrer" class="btn btn-outline">
-      <span class="t-en">Directions</span>
+    <a href="tel:+16269408118" class="btn btn-outline">
+      <span class="t-en">Cell</span>
+      <span class="t-zh">拨打手机</span>
+    </a>
+    <a href="https://maps.google.com/?q=505+N+Garfield+Ave+Alhambra+CA+91801" target="_blank" rel="noreferrer" class="btn btn-accent">
+      <span class="t-en">Map</span>
       <span class="t-zh">导航</span>
-    </a>
-    <a href="#contact" class="btn btn-accent">
-      <span class="t-en">Callback</span>
-      <span class="t-zh">回电</span>
     </a>
   </nav>
 
