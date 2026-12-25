@@ -1,11 +1,17 @@
 <!DOCTYPE html>
-<html lang="zh-Hans">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Keep draft test site out of search engines until approved & launched -->
-  <meta name="robots" content="noindex, nofollow" />
-  <title>New Rome Immigrant Services · 新罗马移民服务 (Preview)</title>
+  <meta name="description" content="New Rome Immigrant Services in Alhambra, CA — Mandarin &amp; English immigration form and document preparation for family petitions, adjustment of status, reentry permits, I-601 waivers, citizenship, and translations. By appointment only." />
+  <link rel="canonical" href="https://newromeimmigration.com/" />
+  <meta property="og:title" content="New Rome Immigrant Services · 新罗马移民服务" />
+  <meta property="og:description" content="Mandarin &amp; English immigration paperwork assistance at 505 N. Garfield Ave., Alhambra, CA. Mon–Fri 10am–5pm, Sat by appointment only." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://newromeimmigration.com/" />
+  <meta property="og:image" content="https://newromeimmigration.com/images/hero-exterior.jpg" />
+  <title>New Rome Immigrant Services · 新罗马移民服务</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%231F3A3D'/%3E%3Cpath d='M11 29V18.5C11 13.25 15.03 9 20 9C24.97 9 29 13.25 29 18.5V29' stroke='%23D89A82' stroke-width='1.8' fill='none'/%3E%3Ctext x='20' y='25' text-anchor='middle' fill='%23FFFFFF' font-family='Georgia,serif' font-size='12.5' font-weight='600'%3ENR%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #F7F4EE;
@@ -47,6 +53,8 @@
     .mode-en .t-zh { display: none; }
     .mode-zh .t-en { display: none; }
     .mode-bi .t-zh { display: block; margin-top: 2px; opacity: 0.85; font-size: 0.9em; }
+    .mode-bi .btn { flex-direction: column; line-height: 1.25; }
+    .mode-bi .btn .t-zh { margin-top: 2px; font-size: 0.85em; opacity: 0.92; }
 
     /* Header */
     header {
@@ -161,13 +169,33 @@
       color: var(--muted);
     }
     .hero-card {
+      margin: 0;
       border-radius: 16px;
       overflow: hidden;
-      background: var(--primary);
+      background: var(--surface);
       border: 1px solid var(--border);
-      box-shadow: 0 6px 24px rgba(31, 58, 61, 0.08);
+      box-shadow: 0 8px 28px rgba(31, 58, 61, 0.10);
     }
-    .hero-card svg { display: block; width: 100%; height: auto; }
+    .hero-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1200 / 656;
+      object-fit: cover;
+      object-position: center center;
+    }
+    .hero-caption {
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-caption strong { color: var(--primary); font-weight: 600; }
 
     /* Services */
     .services {
@@ -202,8 +230,219 @@
       color: var(--muted);
     }
 
+    .service-item--cta {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .service-cta-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .service-cta-links a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .service-cta-links a:hover { text-decoration: underline; }
+
+    /* Our Office */
+    .office {
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding-top: 48px;
+      padding-bottom: 48px;
+    }
+    .office-lead {
+      margin: -8px 0 24px;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 560px;
+    }
+    .office-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .office-card {
+      margin: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(31, 58, 61, 0.05);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .office-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(31, 58, 61, 0.09);
+    }
+    .office-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .office-caption {
+      padding: 12px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--primary);
+      border-top: 1px solid var(--border);
+      line-height: 1.4;
+    }
+    .office-caption span.sub {
+      display: block;
+      margin-top: 2px;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+    .advisor-strip {
+      margin-top: 28px;
+      padding: 20px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+    }
+    .advisor-photo {
+      width: 100%;
+      max-width: 320px;
+      aspect-ratio: 3 / 4;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(31, 58, 61, 0.08);
+    }
+    .advisor-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: center 15%;
+    }
+    .advisor-title {
+      margin: 0 0 6px;
+      font-size: 19px;
+      color: var(--primary);
+      line-height: 1.3;
+    }
+    .advisor-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 520px;
+    }
+
+    /* Zelle */
+    .zelle {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding-top: 48px;
+      padding-bottom: 48px;
+    }
+    .zelle-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .zelle-lead {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 520px;
+    }
+    .zelle-details {
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      max-width: 460px;
+    }
+    .zelle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 14.5px;
+    }
+    .zelle-row:last-of-type { border-bottom: none; }
+    .zelle-label { color: var(--muted); }
+    .zelle-value { font-weight: 700; color: var(--primary); font-variant-numeric: tabular-nums; }
+    .zelle-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .zelle-copy-btn {
+      padding: 9px 18px;
+      font-size: 13.5px;
+    }
+    .zelle-open-link {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .zelle-open-link:hover { text-decoration: underline; }
+    .zelle-note {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+      max-width: 500px;
+    }
+    .zelle-note strong { color: var(--primary); }
+    .zelle-qr-wrap {
+      display: flex;
+      justify-content: center;
+    }
+    .zelle-qr-card {
+      margin: 0;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 18px 14px;
+      box-shadow: 0 6px 22px rgba(31, 58, 61, 0.07);
+      text-align: center;
+      max-width: 280px;
+      width: 100%;
+    }
+    .zelle-qr-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 560 / 748;
+      border-radius: 8px;
+    }
+    .zelle-qr-caption {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
     /* Contact */
     .contact {
+      background: var(--bg);
       padding-top: 48px;
       padding-bottom: 56px;
     }
@@ -223,13 +462,58 @@
       color: var(--accent);
       text-decoration: none;
     }
+    .text-link:hover { text-decoration: underline; }
     .phone-link {
       font-size: 20px;
       font-weight: 700;
       color: var(--primary);
       text-decoration: none;
+      display: inline-block;
     }
-    .hours-text { font-size: 14px; color: var(--muted); }
+    .phone-link:hover { color: var(--accent); }
+    .email-link {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-word;
+    }
+    .email-link:hover { text-decoration: underline; }
+    .hours-text {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .hours-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      max-width: 340px;
+      padding: 4px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .hours-list li:last-child { border-bottom: none; }
+    .hours-day { color: var(--muted); }
+    .hours-time { font-weight: 600; color: var(--primary); text-align: right; }
+    .policy-notice {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--badge-bg);
+      color: var(--primary);
+      font-size: 13px;
+      line-height: 1.55;
+      max-width: 420px;
+    }
     .review-row {
       display: flex;
       flex-wrap: wrap;
@@ -246,6 +530,11 @@
       font-size: 12.5px;
       font-weight: 600;
       text-decoration: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .pill-link:hover {
+      border-color: var(--primary);
+      background: var(--badge-bg);
     }
 
     .form-card {
@@ -298,6 +587,15 @@
       line-height: 1.6;
     }
     .footer-brand { font-weight: 700; color: #fff; font-size: 14px; margin-bottom: 6px; }
+    .footer-contact {
+      margin: 0 0 10px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .footer-contact a {
+      color: #fff;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
     .footer-disclosure { color: rgba(255, 255, 255, 0.76); margin: 0; }
 
     /* Mobile sticky bar */
@@ -321,17 +619,27 @@
       .wrap { padding-left: 28px; padding-right: 28px; }
       .header-call { display: inline-flex; }
       .hero { padding-top: 64px; padding-bottom: 64px; }
-      .hero-grid { grid-template-columns: 7fr 5fr; gap: 44px; }
+      .hero-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
       .hero h1 { font-size: 42px; }
-      .services, .contact { padding-top: 64px; padding-bottom: 64px; }
+      .services, .office, .zelle, .contact { padding-top: 64px; padding-bottom: 64px; }
       .services-grid { grid-template-columns: 1fr 1fr; column-gap: 44px; }
+      .office-grid { grid-template-columns: repeat(3, 1fr); gap: 22px; }
+      .advisor-strip {
+        flex-direction: row;
+        text-align: left;
+        padding: 24px 28px;
+        gap: 28px;
+      }
+      .advisor-photo { width: 180px; max-width: none; }
+      .zelle-grid { grid-template-columns: 7fr 5fr; gap: 48px; }
+      .zelle-qr-wrap { justify-content: flex-end; }
       .contact-grid { grid-template-columns: 1fr 1fr; gap: 48px; }
       footer { padding-bottom: 32px; }
       .sticky-bar { display: none; }
     }
   </style>
 </head>
-<body class="mode-zh" id="page">
+<body class="mode-en" id="page">
 
   <header>
     <div class="wrap header-inner">
@@ -354,7 +662,7 @@
       </a>
 
       <div class="header-actions">
-        <button class="lang-btn" id="langBtn" onclick="cycleLang()">EN / 双语</button>
+        <button class="lang-btn" id="langBtn" onclick="cycleLang()">中文 / 双语</button>
         <a href="tel:+16265709647" class="btn btn-primary header-call">(626) 570-9647</a>
       </div>
     </div>
@@ -384,22 +692,21 @@
             </a>
           </div>
           <div class="hero-meta">
-            <span class="t-en">Mon–Fri, 9:00 AM – 5:00 PM* · Mandarin &amp; English · <strong>Not an Attorney</strong></span>
-            <span class="t-zh">周一至周五 9:00 AM – 5:00 PM* · 中文普通话 / 英文 · <strong>非律师事务所</strong></span>
+            <span class="t-en">Mon–Fri, 10:00 AM – 5:00 PM · Sat by appointment only · <strong>Not an Attorney</strong></span>
+            <span class="t-zh">周一至周五 10:00 AM – 5:00 PM · 周六仅限预约 · <strong>非律师事务所</strong></span>
           </div>
         </div>
 
-        <div class="hero-card">
-          <svg viewBox="0 0 360 240" aria-hidden="true">
-            <rect width="360" height="240" fill="#1F3A3D" />
-            <path d="M56 240 V112 C56 54 111 8 180 8 C249 8 304 54 304 112 V240" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
-            <path d="M98 240 V126 C98 84 134 50 180 50 C226 50 262 84 262 126 V240" fill="rgba(255,255,255,0.06)" />
-            <circle cx="180" cy="108" r="28" fill="#B86548" opacity="0.28" />
-            <text x="180" y="114" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="18" font-weight="600" letter-spacing="2">NR</text>
-            <text x="180" y="170" text-anchor="middle" fill="rgba(255,255,255,0.88)" font-size="13">505 N. Garfield Ave.</text>
-            <text x="180" y="190" text-anchor="middle" fill="rgba(255,255,255,0.65)" font-size="11.5">Alhambra, CA 91801</text>
-          </svg>
-        </div>
+        <figure class="hero-card">
+          <img src="images/hero-exterior.jpg" alt="New Rome Immigrant Services office exterior and street sign at 505 N. Garfield Ave., Alhambra, CA" width="1200" height="656" />
+          <figcaption class="hero-caption">
+            <strong>505 N. Garfield Ave.</strong>
+            <span>
+              <span class="t-en">Alhambra, CA 91801</span>
+              <span class="t-zh">加州阿罕布拉 · Garfield 大道</span>
+            </span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -423,6 +730,36 @@
           </div>
           <div class="service-item">
             <h3 class="service-title">
+              <span class="t-en">Adjustment of Status in the USA</span>
+              <span class="t-zh">美国境内调整身份</span>
+            </h3>
+            <p class="service-desc">
+              <span class="t-en">Document organization and form preparation for U.S.-based adjustment of status packets.</span>
+              <span class="t-zh">协助整理美国境内调整身份所需表格与申请材料。</span>
+            </p>
+          </div>
+          <div class="service-item">
+            <h3 class="service-title">
+              <span class="t-en">Reentry Permit</span>
+              <span class="t-zh">回美证（Reentry Permit）</span>
+            </h3>
+            <p class="service-desc">
+              <span class="t-en">Form preparation and checklist review for reentry permit applications.</span>
+              <span class="t-zh">协助准备回美证申请表格与材料核对清单。</span>
+            </p>
+          </div>
+          <div class="service-item">
+            <h3 class="service-title">
+              <span class="t-en">I-601 Waiver</span>
+              <span class="t-zh">I-601 豁免申请</span>
+            </h3>
+            <p class="service-desc">
+              <span class="t-en">Administrative form preparation and packet assembly for I-601 waiver filings.</span>
+              <span class="t-zh">协助准备 I-601 豁免申请表格与文件整理装订。</span>
+            </p>
+          </div>
+          <div class="service-item">
+            <h3 class="service-title">
               <span class="t-en">Citizenship &amp; Naturalization</span>
               <span class="t-zh">入籍申请协助</span>
             </h3>
@@ -437,8 +774,8 @@
               <span class="t-zh">签证与行政文件整理</span>
             </h3>
             <p class="service-desc">
-              <span class="t-en">Administrative preparation for routine renewals, travel permits, and extensions.</span>
-              <span class="t-zh">常规续签、回美证及延期申请资料整理。</span>
+              <span class="t-en">Administrative preparation for routine visa renewals and extensions.</span>
+              <span class="t-zh">协助常规签证续签、延期与行政文件整理。</span>
             </p>
           </div>
           <div class="service-item">
@@ -451,6 +788,142 @@
               <span class="t-zh">规范中英文证件翻译与申请包裹整理装订。</span>
             </p>
           </div>
+          <div class="service-item service-item--cta">
+            <h3 class="service-title">
+              <span class="t-en">Need to Check Your Case Paperwork?</span>
+              <span class="t-zh">需要确认所需材料？</span>
+            </h3>
+            <p class="service-desc">
+              <span class="t-en">Call or email to schedule an appointment in advance.</span>
+              <span class="t-zh">请致电或发邮件提前预约到访时间。</span>
+            </p>
+            <div class="service-cta-links">
+              <a href="tel:+16265709647">(626) 570-9647</a>
+              <a href="mailto:newromeinc@gmail.com">newromeinc@gmail.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Office -->
+    <section class="office" id="office">
+      <div class="wrap">
+        <h2 class="section-title serif">
+          <span class="t-en">Our Office</span>
+          <span class="t-zh">办公室环境</span>
+        </h2>
+        <p class="office-lead">
+          <span class="t-en">A quiet, welcoming space right on Garfield Ave. in Alhambra for in-person document preparation by appointment.</span>
+          <span class="t-zh">位于阿罕布拉 Garfield 大道，提供安静、温馨的预约制面对面文件协助环境。</span>
+        </p>
+
+        <div class="office-grid">
+          <figure class="office-card">
+            <img src="images/consultation-office.jpg" alt="Private consultation office with leather chairs and mahogany desk" width="880" height="660" loading="lazy" />
+            <figcaption class="office-caption">
+              <span class="t-en">Private Consultation Office</span>
+              <span class="t-zh">一对一洽谈室</span>
+              <span class="sub">
+                <span class="t-en">Sit down comfortably to review forms &amp; packets</span>
+                <span class="t-zh">安静舒适地核对申请表格与材料</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="office-card">
+            <img src="images/front-porch.jpg" alt="Covered front porch entrance with green awning and potted plants" width="880" height="660" loading="lazy" />
+            <figcaption class="office-caption">
+              <span class="t-en">Welcoming Front Entrance</span>
+              <span class="t-zh">办公室入口走廊</span>
+              <span class="sub">
+                <span class="t-en">Easy to recognize by our green awning on Garfield Ave.</span>
+                <span class="t-zh">绿荫遮棚与清晰门牌，方便到访识别</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="office-card">
+            <img src="images/reception-desk.jpg" alt="Reception desk area with plants and framed certificates" width="880" height="660" loading="lazy" />
+            <figcaption class="office-caption">
+              <span class="t-en">Front Desk &amp; Reception</span>
+              <span class="t-zh">前台接待区</span>
+              <span class="sub">
+                <span class="t-en">Check in for your scheduled appointment</span>
+                <span class="t-zh">预约到访后在此登记与递交资料</span>
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="advisor-strip">
+          <div class="advisor-photo">
+            <img src="images/advisor-portrait.jpg" alt="Advisor seated inside the New Rome Immigrant Services office" width="640" height="853" loading="lazy" />
+          </div>
+          <div>
+            <h3 class="advisor-title serif">
+              <span class="t-en">Friendly, In-Person Guidance</span>
+              <span class="t-zh">耐心细致的面对面协助</span>
+            </h3>
+            <p class="advisor-desc">
+              <span class="t-en">We assist clients in both Mandarin and English with organizing immigration forms, translations, and application packets. Please call or email in advance to schedule your visit.</span>
+              <span class="t-zh">我们以中文普通话与英文协助客户整理移民表格、证件翻译及申请包裹。请提前致电或发邮件预约到访时间。</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pay with Zelle -->
+    <section class="zelle" id="zelle">
+      <div class="wrap zelle-grid">
+        <div>
+          <h2 class="section-title serif">
+            <span class="t-en">Pay with Zelle</span>
+            <span class="t-zh">通过 Zelle 付款</span>
+          </h2>
+          <p class="zelle-lead">
+            <span class="t-en">Send confirmed service fees directly through Zelle with no processing fees. Scan the QR code with your bank app, or copy the phone number below.</span>
+            <span class="t-zh">通过 Zelle 直接支付已确认的服务费用，无额外手续费。请使用银行 App 扫描二维码，或点击复制下方收款号码。</span>
+          </p>
+          <div class="zelle-details">
+            <div class="zelle-row">
+              <span class="zelle-label">
+                <span class="t-en">Recipient</span>
+                <span class="t-zh">收款人</span>
+              </span>
+              <span class="zelle-value">NEW ROME INC</span>
+            </div>
+            <div class="zelle-row">
+              <span class="zelle-label">
+                <span class="t-en">Zelle Phone</span>
+                <span class="t-zh">Zelle 号码</span>
+              </span>
+              <span class="zelle-value">(626) 940-8118</span>
+            </div>
+            <div class="zelle-actions">
+              <button type="button" class="btn btn-primary zelle-copy-btn" id="copyZelleBtn" onclick="copyZelle()">
+                <span class="t-en" id="copyEn">Copy Number</span>
+                <span class="t-zh" id="copyZh">复制号码</span>
+              </button>
+              <a class="zelle-open-link" href="https://enroll.zellepay.com/qr-codes?data=eyJuYW1lIjoiTkVXIFJPTUUgSU5DIiwiYWN0aW9uIjoicGF5bWVudCIsInRva2VuIjoiNjI2OTQwODExOCJ9" target="_blank" rel="noopener noreferrer">
+                <span class="t-en">Open Zelle Link ↗</span>
+                <span class="t-zh">打开 Zelle 链接 ↗</span>
+              </a>
+            </div>
+          </div>
+          <p class="zelle-note">
+            <span class="t-en"><strong>Before sending:</strong> Please schedule an appointment and confirm your exact fee with our office first. Do not include SSNs or document numbers in the Zelle memo.</span>
+            <span class="t-zh"><strong>付款前须知：</strong>请先预约并向办公室确认具体金额。请勿在 Zelle 备注中填写社安号（SSN）或证件号码。</span>
+          </p>
+        </div>
+
+        <div class="zelle-qr-wrap">
+          <figure class="zelle-qr-card">
+            <img src="images/zelle-qr.png" alt="Zelle QR code to send payment to NEW ROME INC" width="560" height="748" loading="lazy" />
+            <figcaption class="zelle-qr-caption">
+              <span class="t-en">Scan with your bank's Zelle app</span>
+              <span class="t-zh">请使用银行 App 的 Zelle 扫码</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -471,11 +944,43 @@
             </a>
           </div>
           <div class="info-block">
-            <a class="phone-link" href="tel:+16265709647">(626) 570-9647</a>
+            <a class="phone-link" href="tel:+16265709647">(626) 570-9647</a><br />
+            <a class="email-link" href="mailto:newromeinc@gmail.com">newromeinc@gmail.com</a>
           </div>
-          <div class="hours-text">
-            <span class="t-en">Mon–Fri: 9:00 AM – 5:00 PM* · Sat–Sun: Closed<br />Please call ahead before visiting.</span>
-            <span class="t-zh">周一至周五：9:00 AM – 5:00 PM* · 周末休息<br />到访前建议先致电确认时间与材料。</span>
+          <div class="info-block">
+            <ul class="hours-list" aria-label="Office hours">
+              <li>
+                <span class="hours-day">
+                  <span class="t-en">Mon – Fri</span>
+                  <span class="t-zh">周一至周五</span>
+                </span>
+                <span class="hours-time">10:00 AM – 5:00 PM</span>
+              </li>
+              <li>
+                <span class="hours-day">
+                  <span class="t-en">Saturday</span>
+                  <span class="t-zh">周六</span>
+                </span>
+                <span class="hours-time">
+                  <span class="t-en">By appointment only</span>
+                  <span class="t-zh">仅限预约</span>
+                </span>
+              </li>
+              <li>
+                <span class="hours-day">
+                  <span class="t-en">Sunday</span>
+                  <span class="t-zh">周日</span>
+                </span>
+                <span class="hours-time">
+                  <span class="t-en">Closed</span>
+                  <span class="t-zh">休息</span>
+                </span>
+              </li>
+            </ul>
+          </div>
+          <div class="policy-notice" role="note">
+            <span class="t-en"><strong>Appointment Policy:</strong> All clients must make an appointment in advance. We reserve the right to refuse service to anyone.</span>
+            <span class="t-zh"><strong>预约须知：</strong>所有客户均需提前预约。本公司保留拒绝为任何人提供服务的权利。</span>
           </div>
           <div class="review-row">
             <span style="font-size:12.5px; color:var(--muted);">
@@ -487,25 +992,25 @@
           </div>
         </div>
 
-        <form class="form-card" onsubmit="handleDemo(event)">
+        <form class="form-card" id="callbackForm" onsubmit="handleCallback(event)">
           <h3 class="form-title serif">
             <span class="t-en">Request a Callback</span>
             <span class="t-zh">留下电话，我们回电给您</span>
           </h3>
-          <input class="field" type="text" required placeholder="姓名 / Name" />
-          <input class="field" type="tel" required placeholder="电话 / Phone (e.g. 626-555-0123)" />
-          <input class="field" type="text" placeholder="简要事项（选填）/ Brief note (optional)" />
-          <button type="submit" class="btn btn-primary" style="width:100%;">
-            <span class="t-en">Call Me Back</span>
-            <span class="t-zh">提交回电请求</span>
+          <input class="field" id="cbName" type="text" required placeholder="姓名 / Name" />
+          <input class="field" id="cbPhone" type="tel" required placeholder="电话 / Phone (e.g. 626-555-0123)" />
+          <input class="field" id="cbNote" type="text" placeholder="简要事项（选填）/ Brief note (optional)" />
+          <button type="submit" class="btn btn-primary" id="cbSubmit" style="width:100%;">
+            <span class="t-en">Send Callback Request</span>
+            <span class="t-zh">发送回电请求</span>
           </button>
           <p class="privacy-note">
-            <span class="t-en">Please do not include SSNs or sensitive document numbers.</span>
-            <span class="t-zh">请勿填写社安号（SSN）或证件号码等敏感信息。</span>
+            <span class="t-en">Opens your email app addressed to newromeinc@gmail.com. Please do not include SSNs or sensitive document numbers.</span>
+            <span class="t-zh">将打开您的邮件应用并填写收件人 newromeinc@gmail.com。请勿填写社安号（SSN）或证件号码等敏感信息。</span>
           </p>
           <div class="toast" id="toast">
-            <span class="t-en">Preview mode — this form will notify the office once launched.</span>
-            <span class="t-zh">预览模式 — 正式上线后此处会自动通知办公室回电。</span>
+            <span class="t-en">Your email app should open with your request ready to send to newromeinc@gmail.com. You can also call (626) 570-9647 directly.</span>
+            <span class="t-zh">已为您准备发往 newromeinc@gmail.com 的邮件，请在邮件应用中点击发送。也可直接致电 (626) 570-9647。</span>
           </div>
         </form>
       </div>
@@ -515,9 +1020,12 @@
   <footer>
     <div class="wrap">
       <div class="footer-brand">New Rome Immigrant Services · 新罗马移民服务</div>
+      <p class="footer-contact">
+        505 N. Garfield Ave., Alhambra, CA 91801 · <a href="tel:+16265709647">(626) 570-9647</a> · <a href="mailto:newromeinc@gmail.com">newromeinc@gmail.com</a>
+      </p>
       <p class="footer-disclosure">
-        <span class="t-en">Disclosure: New Rome Immigrant Services is not an attorney and may not perform the legal services that an attorney performs. *Preview placeholder — confirm exact hours &amp; services before launch.</span>
-        <span class="t-zh">重要声明：新罗马移民服务并非律师，亦不得提供仅限执业律师执行的法律服务。*此为预览草稿，正式上线前请确认准确营业时间与服务清单。</span>
+        <span class="t-en">Disclosure: New Rome Immigrant Services is not an attorney and may not perform the legal services that an attorney performs. All clients must make an appointment in advance; we reserve the right to refuse service to anyone.</span>
+        <span class="t-zh">重要声明：新罗马移民服务并非律师，亦不得提供仅限执业律师执行的法律服务。所有客户均需提前预约；本公司保留拒绝为任何人提供服务的权利。</span>
       </p>
     </div>
   </footer>
@@ -539,8 +1047,9 @@
   </nav>
 
   <script>
-    const modes = ["zh", "en", "bi"];
-    const labels = { zh: "EN", en: "双语", bi: "中文" };
+    const modes = ["en", "zh", "bi"];
+    const labels = { en: "中文", zh: "双语", bi: "EN" };
+    const htmlLang = { en: "en", zh: "zh-Hans", bi: "en" };
     let idx = 0;
 
     function cycleLang() {
@@ -548,12 +1057,55 @@
       const mode = modes[idx];
       const page = document.getElementById("page");
       page.className = "mode-" + mode;
+      document.documentElement.lang = htmlLang[mode];
       document.getElementById("langBtn").textContent = labels[mode];
     }
 
-    function handleDemo(e) {
+    function handleCallback(e) {
       e.preventDefault();
+      const name = document.getElementById("cbName").value.trim();
+      const phone = document.getElementById("cbPhone").value.trim();
+      const note = document.getElementById("cbNote").value.trim();
+      const subject = `Callback Request — ${name}`;
+      const lines = [
+        `Name: ${name}`,
+        `Phone: ${phone}`,
+      ];
+      if (note) lines.push(`Note: ${note}`);
+      const mailto = `mailto:newromeinc@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+      window.location.href = mailto;
       document.getElementById("toast").classList.add("show");
+    }
+
+    function copyZelle() {
+      const phone = "6269408118";
+      const copyEn = document.getElementById("copyEn");
+      const copyZh = document.getElementById("copyZh");
+      const showDone = () => {
+        copyEn.textContent = "Copied!";
+        copyZh.textContent = "已复制";
+        setTimeout(() => {
+          copyEn.textContent = "Copy Number";
+          copyZh.textContent = "复制号码";
+        }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(phone).then(showDone).catch(() => fallbackCopy(phone, showDone));
+      } else {
+        fallbackCopy(phone, showDone);
+      }
+    }
+
+    function fallbackCopy(text, done) {
+      const el = document.createElement("textarea");
+      el.value = text;
+      el.setAttribute("readonly", "");
+      el.style.position = "absolute";
+      el.style.left = "-9999px";
+      document.body.appendChild(el);
+      el.select();
+      try { document.execCommand("copy"); done(); } catch (_) {}
+      document.body.removeChild(el);
     }
   </script>
 </body>
